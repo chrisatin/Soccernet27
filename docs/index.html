@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SoccerNet 27 · COLMAP 3D viewer</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.min.js",
+          "three/addons/": "./vendor/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="viewport"></div>
+
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <h1>SoccerNet 27 · COLMAP viewer</h1>
+          <p id="scene-meta">Loading…</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="field compact">
+          <span>Scene</span>
+          <select id="scene-select"></select>
+        </label>
+
+        <label class="field compact">
+          <span>Point color</span>
+          <select id="point-color">
+            <option value="uniform">Uniform</option>
+            <option value="source">Source RGB</option>
+          </select>
+        </label>
+
+        <label class="field range-field compact">
+          <span>Point size <b id="point-size-val">2</b></span>
+          <input id="point-size" type="range" min="1" max="8" step="0.5" value="2" />
+        </label>
+
+        <label class="toggle"><input id="show-points" type="checkbox" checked /> Points</label>
+        <label class="toggle"><input id="show-grid" type="checkbox" checked /> Grid</label>
+        <label class="toggle" title="Show camera wireframes other than the selected one">
+          <input id="show-other-cams" type="checkbox" checked /> Other cams
+        </label>
+        <button id="fit-cameras" class="btn">Fit cameras</button>
+        <button id="fit-all" class="btn ghost">Fit all</button>
+      </div>
+    </header>
+
+    <aside id="left-panel" class="panel">
+      <div class="panel-head">
+        <h2>Cameras</h2>
+        <div id="filter-group" class="segmented">
+          <button data-filter="all" class="active">All</button>
+          <button data-filter="train">Train</button>
+          <button data-filter="test">Test</button>
+        </div>
+        <button
+          class="panel-toggle"
+          type="button"
+          title="Collapse cameras panel"
+          aria-label="Collapse cameras panel"
+          aria-expanded="true"
+        >‹</button>
+      </div>
+      <input id="search" class="search" type="search" placeholder="Filter by name or id…" />
+      <div id="camera-list" class="camera-list"></div>
+    </aside>
+
+    <aside id="right-panel" class="panel">
+      <div class="panel-head">
+        <h2>Selected camera</h2>
+        <div class="head-actions">
+          <span id="selected-badge" class="badge badge-muted">none</span>
+          <button
+            class="panel-toggle"
+            type="button"
+            title="Collapse details panel"
+            aria-label="Collapse details panel"
+            aria-expanded="true"
+          >›</button>
+        </div>
+      </div>
+
+      <div id="camera-empty" class="empty">
+        Select a camera in the scene or in the list.<br />
+        <kbd>←</kbd>/<kbd>→</kbd> step through cameras,
+        <kbd>↑</kbd>/<kbd>↓</kbd> jump between train/test.
+      </div>
+
+      <div id="camera-details" class="hidden">
+        <div id="camera-title" class="camera-title"></div>
+
+        <dl class="stats">
+          <div><dt>Camera ID</dt><dd id="stat-id">—</dd></div>
+          <div><dt>Resolution</dt><dd id="stat-res">—</dd></div>
+          <div><dt>Focal (fx, fy)</dt><dd id="stat-focal">—</dd></div>
+          <div><dt>Center (x, y, z)</dt><dd id="stat-center">—</dd></div>
+          <div><dt id="stat-obs-label">Observed points</dt><dd id="stat-obs">—</dd></div>
+        </dl>
+
+        <div class="section">
+          <div class="section-head">
+            <h3>Image plane</h3>
+            <label class="toggle"><input id="show-image" type="checkbox" checked /> Show</label>
+          </div>
+          <label class="field">
+            <span>Source</span>
+            <select id="image-source">
+              <option value="auto">Auto</option>
+              <option value="orig">Original image</option>
+              <option value="3dgs">3DGS render</option>
+              <option value="ts">TS render</option>
+            </select>
+          </label>
+          <label class="field range-field">
+            <span>Opacity <b id="opacity-val">85%</b></span>
+            <input id="opacity" type="range" min="0" max="100" step="1" value="85" />
+          </label>
+          <p id="image-note" class="note hidden"></p>
+        </div>
+
+        <div class="section">
+          <div class="section-head"><h3>Points</h3></div>
+          <label class="toggle"><input id="show-2d" type="checkbox" checked /> Project on image plane</label>
+          <label class="toggle"><input id="show-3d" type="checkbox" checked /> Highlight in 3D</label>
+          <div class="button-row">
+            <button id="focus-camera" class="btn">Focus <kbd>F</kbd></button>
+            <button id="camera-view" class="btn">Camera view <kbd>V</kbd></button>
+          </div>
+        </div>
+
+        <div class="section legend">
+          <div><span class="dot train"></span> Training model — points + cameras</div>
+          <div><span class="dot test"></span> Test model — cameras only</div>
+        </div>
+
+        <details class="shortcuts">
+          <summary>Keyboard shortcuts</summary>
+          <ul>
+            <li><kbd>←</kbd> / <kbd>→</kbd> previous / next camera</li>
+            <li><kbd>↑</kbd> / <kbd>↓</kbd> previous / next camera in the other split</li>
+            <li><kbd>F</kbd> focus the selected camera</li>
+            <li><kbd>V</kbd> look through the selected camera</li>
+            <li><kbd>Space</kbd> toggle the image plane</li>
+            <li><kbd>P</kbd> toggle projected points</li>
+            <li><kbd>H</kbd> toggle 3D highlight</li>
+            <li><kbd>W</kbd> toggle other camera wireframes</li>
+            <li><kbd>R</kbd> reset / fit cameras</li>
+            <li><kbd>Esc</kbd> exit camera view</li>
+          </ul>
+        </details>
+      </div>
+    </aside>
+
+    <div id="legend-float" class="legend-float">
+      <span><i class="dot train"></i> train</span>
+      <span><i class="dot test"></i> test</span>
+    </div>
+
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <span id="loading-text">Loading viewer data…</span>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

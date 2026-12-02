@@ -1,0 +1,100 @@
+{
+  "generated": "2026-12-02T11:29:06",
+  "scenes": [
+    {
+      "name": "scene-1-challenge",
+      "trainCameras": 73,
+      "testCameras": 36,
+      "points": 15726,
+      "blankTestImages": 36,
+      "bbox": {
+        "min": [
+          -71.709,
+          -243.641,
+          -175.703
+        ],
+        "max": [
+          1670.075,
+          303.401,
+          17.844
+        ]
+      }
+    },
+    {
+      "name": "scene-2-challenge",
+      "trainCameras": 73,
+      "testCameras": 36,
+      "points": 14795,
+      "blankTestImages": 36,
+      "bbox": {
+        "min": [
+          -1113.567,
+          -305.071,
+          -214.332
+        ],
+        "max": [
+          234.361,
+          177.044,
+          21.156
+        ]
+      }
+    },
+    {
+      "name": "scene-3-challenge",
+      "trainCameras": 73,
+      "testCameras": 36,
+      "points": 15756,
+      "blankTestImages": 36,
+      "bbox": {
+        "min": [
+          -1218.921,
+          -271.738,
+          -230.75
+        ],
+        "max": [
+          89.211,
+          174.631,
+          19.496
+        ]
+      }
+    },
+    {
+      "name": "scene-4-challenge",
+      "trainCameras": 73,
+      "testCameras": 36,
+      "points": 14096,
+      "blankTestImages": 36,
+      "bbox": {
+        "min": [
+          -473.507,
+          -654.148,
+          -160.639
+        ],
+        "max": [
+          786.274,
+          240.539,
+          22.201
+        ]
+      }
+    },
+    {
+      "name": "scene-5-challenge",
+      "trainCameras": 73,
+      "testCameras": 36,
+      "points": 18646,
+      "blankTestImages": 36,
+      "bbox": {
+        "min": [
+          -1497.244,
+          -222.419,
+          -267.971
+        ],
+        "max": [
+          71.541,
+          295.372,
+          20.389
+        ]
+      }
+    }
+  ]
+}

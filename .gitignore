@@ -1,0 +1,18 @@
+# Raw datasets and archives (only the exported static bundle is needed for Pages)
+all_scenes_train_views/
+all_scenes_challenge_views/
+baseline_3dgs/
+baseline_ts/
+*.zip
+
+# Generated viewer bundle (duplicated in docs/ for GitHub Pages; rebuild with
+# tools/build_viewer.py when the raw datasets are available)
+viewer/data/
+
+# Local development notes (the public README is the short one)
+READMELocal.md
+
+# Build caches
+.cache/
+__pycache__/
+*.pyc
